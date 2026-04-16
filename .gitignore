@@ -1,3 +1,3 @@
 node_modules
 .env
-modern-auth-system-firebase-adminsdk-fbsvc-4b401f6b9a.json
+serviceAccountKey.json
