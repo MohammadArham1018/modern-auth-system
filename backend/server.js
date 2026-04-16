@@ -1,10 +1,19 @@
 console.log("🔥 Correct server.js is running");
 const express = require("express");
 const admin = require("./firebaseAdmin"); 
+const verifyFirebaseToken = require("./middleware/verifyFirebaseToken");
 
 const app = express();
 
 app.use(express.json());
+
+
+app.get("/protected", verifyFirebaseToken, (req, res) => {
+  res.json({
+    message: "You are authenticated!",
+    user: req.user,
+  });
+});
 
 app.get("/", (req, res) => {
   res.send("API is running...");
